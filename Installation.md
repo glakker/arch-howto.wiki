@@ -246,4 +246,4 @@ Ha állandó jelleggel akarunk újabb partíciót mountolni a rendszerhez, akkor
 
 
 ## Ezzel az alaprendszert telepítettük.
-Következhet az [Xorg display server telepítése](./Xorg-install), egy jó kis window manager-rel.
+Következhet az [Xorg display server telepítése](https://github.com/glakker/arch-howto/wiki/Xorg%E2%80%90install), egy jó kis window manager-rel.
