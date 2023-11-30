@@ -4,7 +4,7 @@ Jellemzők:
 - GRUB BIOS MBR 
 - linux kernel
 - magyar billentyűzet
-- us angol nyelv
+- nyelv: us english
 - editor: neovim
 
 ## 1. Live environment betöltése
@@ -156,13 +156,20 @@ Grub config generálása:
 ```
 
 ## 16. Enable systemd services
+Hálózat:
 ```
 # systemctl enable NetworkManager 
-# systemctl enable fstrim.timer
-# systemctl enable cups
-# systemctl enable bluetooth
-stb
 ```
+SSD trim:
+```
+# systemctl enable fstrim.timer
+```
+Nyomtató:
+```
+# systemctl enable cups
+```
+(Bluetooth, wifi)
+
 ## 17. Felhasználó létrehozása
 ```
 # useradd -mG wheel <felhasználónév>
@@ -189,7 +196,7 @@ Ez legyen pl. 8.
 
 > `MAKEFLAGS="-j9"` (vagyis nproc+1)
 
-> `COMPRESSXZ=(XZ -C -Z - --threads=8)` (itt meg nproc)
+> `COMPRESSXZ=(xz -c -z - --threads=8)` (itt meg nproc)
 
 ### 19.2 pacman beállítások
 Frissítsük a mirrorlistát:
@@ -229,6 +236,14 @@ Státusz ell.:
 $ systemctl status ufw
 # ufw status verbose
 ```
+
+### 19.6 fstab módosítása
+Ha állandó jelleggel akarunk újabb partíciót mountolni a rendszerhez, akkor be kell írni a partíció adatait az fstab-ba. Neoivmba bemásoljuk a `blkid` outputját, majd manuálisan szerkesztjük (rootként):
+```
+# nvim /etc/fstab
+:r! blkid -o list
+```
+
 
 ## Ezzel az alaprendszert telepítettük.
 Következhet az [Xorg display server telepítése](./Xorg-install), egy jó kis window manager-rel.
