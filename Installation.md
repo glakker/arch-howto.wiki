@@ -96,7 +96,7 @@ AMD CPU esetén:
 ```
 # arch-chroot /mnt
 ```
-Ezzel elhagytul az arch-installert. A prompt megváltozott.
+Ezzel elhagyjuk az arch-installert. A prompt megváltozik.
 
 ## 11. LOCALES beállítása
 ```
