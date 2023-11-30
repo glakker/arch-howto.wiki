@@ -4,6 +4,8 @@ Welcome to glakker's arch-howto wiki!
 
 ## 1. Arch install 
 
+Arch linux telepítési útmutató 
+
 
 
 
