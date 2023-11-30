@@ -186,7 +186,7 @@ Nyomtató:
 ```
 ## 19. Fontos kezdeti beállítások
 ### 19.1 makepkg beállítások
-Használjuk ki a CPU összes szálát.
+Használjuk ki a CPU összes szálát a csomagoláshoz.
 Először állapítsuk meg a CPU szálak számát:
 ```
 $ nproc
