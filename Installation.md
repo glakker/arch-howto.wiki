@@ -139,8 +139,8 @@ _Használjunk tabulátorokat szóközök helyett az elválasztásra!_
 - wifihez: dialog wireless_tools wpa_supplicant wavemon
 - bluetoothhoz: bluez bluez-utils pulseaudio-bluetooth
 - nyomtatáshoz: cups
-- file manager: mc, ranger, vifm
-- hasznos CLI appok: lsd bat ripgrep fd fzf zoxide ncdu
+- file manager: mc ranger vifm
+- hasznos CLI appok: lsd bat ripgrep fd fzf zoxide ncdu colordiff
 
 ## 15. GRUB 
 BIOS MBR boot a /dev/sda-ra (Teljes lemez nevet kell megadni, NEM partíciót!):
@@ -211,7 +211,7 @@ Telepítsük a dokumentációs rendszert:
 # mandb
 $ tldr -u
 ```
-### 19.4 NTP - idő szinkronizálás bekapcsolása
+### 19.4 Időszinkronizálás bekapcsolása
 ```
 # timedatectl set-ntp true
 ```
