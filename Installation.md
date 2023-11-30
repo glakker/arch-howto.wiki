@@ -2,6 +2,7 @@
 Jellemzők:
 - ext4 fájlrendszer
 - GRUB BIOS MBR 
+- linux kernel
 - magyar billentyűzet
 - us angol nyelv
 - editor: neovim
@@ -74,8 +75,14 @@ Ellenőrzés
 Ha több partíciót is mountolni szeretnénk, akkor azt itt kell megtenni.
 
 ## 8. Az alaprendszer installálása - BASE INSTALL
+Intel CPU esetén:
 ```
-# pacstrap /mnt base linux linux-firmware neovim intel-ucode [VAGY amd-ucode]
+# pacstrap /mnt base linux linux-firmware neovim intel-ucode
+
+```
+AMD CPU esetén:
+```
+# pacstrap /mnt base linux linux-firmware neovim amd-ucode
 
 ```
 
@@ -171,3 +178,6 @@ stb
 # umount -a
 # reboot
 ```
+
+## Ezzel az alaprendszert telepítettük.
+Következhet az [Xorg display server telepítése](./Xorg-install), egy jó kis window manager-rel.
