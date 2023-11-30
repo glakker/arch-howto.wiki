@@ -1,6 +1,7 @@
-# Arch linux telepítés
+# Arch linux alaprendszer telepítése
+Jellemzők:
 - ext4 fájlrendszer
-- Grub BIOS MBR 
+- GRUB BIOS MBR 
 - magyar billentyűzet
 - us angol nyelv
 - editor: neovim
@@ -70,7 +71,7 @@ Ellenőrzés
 # mount /dev/sda3 /mnt
 # lslbk
 ```
-Ha több partíciót is mountolni szeretnénk (pl. más disztrivbúciót, windowst) akkor azt itt kell megtenni.
+Ha több partíciót is mountolni szeretnénk, akkor azt itt kell megtenni.
 
 ## 8. Az alaprendszer installálása - BASE INSTALL
 ```
@@ -96,7 +97,7 @@ Ezzel elhagytul az arch-installert. A prompt megváltozott.
 # hwclock --systohc
 # nvim /etc/locale.gen
 ```
-> Itt kikommentelni az __en_US.UTF-8__ sort (vagy amit ajkarunk).
+> Itt kikommentelni az `en_US.UTF-8` sort (vagy amit akarunk).
 
 ```
 # locale -gen
@@ -112,13 +113,10 @@ Ezzel elhagytul az arch-installert. A prompt megváltozott.
 
 ```
 # nvim /etc/hosts
-```
 > 127.0.0.1. localhost
-
 > ::1        localhost
-
 > 127.0.1.1  arch.localdomain    arch
-
+```
 _Használjunk tabulátorokat szóközök helyett az elválasztásra!_
 
 ## 13. root jelszó megadása
@@ -144,7 +142,7 @@ BIOS MBR boot a /dev/sda-ra (Teljes lemez nevet kell megadni, NEM partíciót!):
 # grub-install --target=i386-pc /dev/sda
 ```
 Ha más disztribúciót is hozzá akarunk adni a grub-hoz, akkor először mountolni kell azt a partíciót, majd 
-> /etc/default/grub-ban kikommentelni GRUB_DISABLE_OS_PROBER=false sort.
+> `/etc/default/grub`-ban kikommentelni `GRUB_DISABLE_OS_PROBER=false` sort.
 
 Grub config generálása:
 ```
@@ -158,4 +156,18 @@ Grub config generálása:
 # systemctl enable cups
 # systemctl enable bluetooth
 stb
+```
+## 17. Felhasználó létrehozása
+```
+# useradd -mG wheel <felhasználónév>
+# passwd <felhasználónév>
+# EDITOR=nvim visudo
+```
+> kikommentelni a `%wheel ALL=(ALL) ALL` sort
+
+## 18. REBOOT
+```
+# exit
+# umount -a
+# reboot
 ```
