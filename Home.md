@@ -2,6 +2,8 @@ Welcome to glakker's arch-howto wiki!
 
 # Arch linux segédletek 
 
+Arch linux segédletek magyarul.
+
 ## 1. [Arch base install](./Installation) 
 
 Arch linux alaprendszer telepítési útmutató
