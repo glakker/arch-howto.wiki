@@ -109,7 +109,7 @@ Ezzel elhagytul az arch-installert. A prompt megváltozott.
 ```
 # nvim /etc/hostname
 ```
-> Beírni a host nevét, ami most legyen: arch
+> Beírni a host nevét, ami most legyen: `arch`
 
 ```
 # nvim /etc/hosts
