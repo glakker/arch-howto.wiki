@@ -141,7 +141,6 @@ _Használjunk tabulátorokat szóközök helyett az elválasztásra!_
 - nyomtatáshoz: cups
 - file manager: mc, ranger, vifm
 - hasznos CLI appok: lsd bat ripgrep fd fzf zoxide ncdu
-- dokumentáció: man-pages man-db tldr
 
 ## 15. GRUB 
 BIOS MBR boot a /dev/sda-ra (Teljes lemez nevet kell megadni, NEM partíciót!):
@@ -177,6 +176,58 @@ stb
 # exit
 # umount -a
 # reboot
+```
+## 19. Fontos kezdeti beállítások
+### 19.1 makepkg beállítások
+Használjuk ki a CPU összes szálát.
+Először állapítsuk meg a CPU szálak számát:
+```
+$ nproc
+```
+Ez legyen pl. 8.
+> Az `/etc/makepkg.conf` fájlban 
+
+> `MAKEFLAGS="-j9"` (vagyis nproc+1)
+
+> `COMPRESSXZ=(XZ -C -Z - --threads=8)` (itt meg nproc)
+
+### 19.2 pacman beállítások
+Frissítsük a mirrorlistát:
+```
+# reflector -c Hungary -a 6 --sort rate --save /etc/pacman.d/mirrorlist
+# pacman -Syyy
+```
+Tegyük színessé és többszálon letöltővé a pacmant:
+> `/etc/pacman.conf` fájlban kommenteljük ki a `color` és a `parallel-downloads=5` sorokat.
+
+A cache későbbi karbantartása `paccache` paranccsal végezhető el, ehhez kell: 
+```
+# pacman -S pacman-contrib
+```
+### 19.3 man pages
+Telepítsük a dokumentációs rendszert:
+```
+# pacman -S man-pages man-db tldr
+# mandb
+$ tldr -u
+```
+### 19.4 NTP - idő szinkronizálás bekapcsolása
+```
+# timedatectl set-ntp true
+```
+
+Ha windows is van telepítve, akkor az [Arch Wiki](https://wiki.archlinux.org/title/System_time#UTC_in_Microsoft_Windows) útmutatása szerint módosítani kell a windows registryt UTC-re, és kikapcsolni a windows időszinkronizálást.
+
+### 19.5 Firewall - ufw
+```
+# pacman -S ufw
+# systemctl enable ufw
+# ufw enable
+```
+Státusz ell.:
+```
+$ systemctl status ufw
+# ufw status verbose
 ```
 
 ## Ezzel az alaprendszert telepítettük.
