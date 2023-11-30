@@ -6,7 +6,7 @@ Welcome to glakker's arch-howto wiki!
 
 Arch linux alaprendszer telepítési útmutató
 
-## 2. [Fontos kezdeti beállítások](./
+## 2. [Fontos kezdeti beállítások](./Installation#19-fontos-kezdeti-be%C3%A1ll%C3%ADt%C3%A1sok)
 
 ## 3. [Xorg display server install](./Xorg-install)
 
