@@ -1,4 +1,4 @@
-# 2. Fontos és hasznos kezdeti beállítások
+# Fontos és hasznos kezdeti beállítások
 
 ## 1. makepkg beállítások
 Használjuk ki a CPU összes szálát a csomagoláshoz.
