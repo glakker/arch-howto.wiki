@@ -1,3 +1,4 @@
+Az [alaprendszer telepítése] után:
 # Fontos és hasznos kezdeti beállítások
 
 ## 1. makepkg beállítások
