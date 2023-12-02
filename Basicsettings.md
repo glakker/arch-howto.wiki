@@ -1,4 +1,4 @@
-Az [alaprendszer telepítése] után:
+Az [alaprendszer telepítése](https://github.com/glakker/arch-howto/wiki/Installation) után:
 # Fontos és hasznos kezdeti beállítások
 
 ## 1. makepkg beállítások
