@@ -1,5 +1,5 @@
 # Arch linux alaprendszer telepítése
-Jellemzők:
+Alkalmazott rendszerjellemzők:
 - ext4 fájlrendszer
 - GRUB BIOS MBR 
 - linux kernel
@@ -38,6 +38,8 @@ Jellemzők:
 # lslbk
 # cfdisk /dev/sda
 ```
+Ha UEFI bootot akarunk, akkor EFI partícióra is szükségünk van, lásd [Arch Wiki](https://wiki.archlinux.org/title/Installation_guide#Partition_the_disks)
+
 Swap partíció (Ha kell ÚJ. Ha a meglévőt használjuk, mert más disztribúció is fent van, ez a lépés kimarad. Ha mégis új swapot hozunk létre, akkor a _régi disztribúció_ fstab-ját át kell majd írni.):
 > New -> size ... -> primary -> type 82
 
@@ -143,6 +145,9 @@ _Használjunk tabulátorokat szóközök helyett az elválasztásra!_
 - hasznos CLI appok: lsd bat ripgrep fd fzf zoxide ncdu colordiff
 
 ## 15. GRUB 
+
+> UEFI boot esetén NE ezt csináld, hanem lásd [Arch Wiki](https://wiki.archlinux.org/title/GRUB#UEFI_systems)!!!
+
 BIOS MBR boot a /dev/sda-ra (Teljes lemez nevet kell megadni, NEM partíciót!):
 ```
 # grub-install --target=i386-pc /dev/sda
@@ -150,7 +155,7 @@ BIOS MBR boot a /dev/sda-ra (Teljes lemez nevet kell megadni, NEM partíciót!):
 Ha más disztribúciót is hozzá akarunk adni a grub-hoz, akkor először mountolni kell azt a partíciót, majd 
 > `/etc/default/grub`-ban kikommentelni `GRUB_DISABLE_OS_PROBER=false` sort.
 
-Grub config generálása:
+GRUB config generálása:
 ```
 # grub-mkconfig -o /boot/grub/grub.cfg
 ```
