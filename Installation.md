@@ -38,7 +38,7 @@ Jellemzők:
 # lslbk
 # cfdisk /dev/sda
 ```
-Swap partíció (Ha kell ÚJ. Ha a meglévőt használjuk, mert más disztribúció is fent van, ez a lépés kimarad. Ha mégis új swapot hozunk létre, akkor a _régi disztribúció_ fstab-ját át kell majd írni.)
+Swap partíció (Ha kell ÚJ. Ha a meglévőt használjuk, mert más disztribúció is fent van, ez a lépés kimarad. Ha mégis új swapot hozunk létre, akkor a _régi disztribúció_ fstab-ját át kell majd írni.):
 > New -> size ... -> primary -> type 82
 
 Linux partíció:
@@ -46,23 +46,23 @@ Linux partíció:
 
 > Write -> Quit
 
-Ellenőrzés
+Ellenőrzés:
 ```
  # lsblk
 ```
-Swap formázása (ha újat használunk)
+Swap formázása (ha újat használunk):
 ```
 # mkswap /dev/sda2
 ```
-Swap aktiválása (mindig kell)
+Swap aktiválása (mindig kell):
 ```
 # swapon /dev/sda2
 ```
-Linux partíció formázása ext4-re
+Linux partíció formázása ext4-re:
 ```
 # mkfs.ext4 /dev/sda3
 ```
-Ellenőrzés
+Ellenőrzés:
 ```
 # lsblk
 ```
