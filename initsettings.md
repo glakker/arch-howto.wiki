@@ -1,0 +1,1 @@
+# Fontos és hasznos kezdeti beállítások
