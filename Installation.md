@@ -11,7 +11,7 @@ Alkalmazott rendszerjellemzők:
 
 ## 2. Billentyűzet beállítása
 ```
-# loadkeys.hu
+# loadkeys hu
 ```
 
 ## 3. Internetkapcsolat ell.
@@ -109,7 +109,7 @@ Ezzel elhagyjuk az arch-installert. A prompt megváltozik.
 > Itt kikommentelni az `en_US.UTF-8` sort (vagy amit akarunk).
 
 ```
-# locale -gen
+# locale-gen
 # echo "LANG=en_US.UTF-8" >> /etc/locale.conf
 # echo "KEYMAP=hu" >> /etc/vconsole.conf
 ```
