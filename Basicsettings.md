@@ -57,8 +57,15 @@ $ systemctl status ufw
 Ha állandó jelleggel akarunk újabb partíciót mountolni a rendszerhez, akkor be kell írni a partíció adatait az fstab-ba. Neoivmba bemásoljuk a `blkid` outputját, majd manuálisan szerkesztjük (rootként):
 ```
 # nvim /etc/fstab
-:r! blkid -o list
+:r! blkid 
 ```
-
+Swapfile esetén az fstab tartalmazza:
+```
+/swapfile none swap sw 0 0
+'''
+UEFI partíció:
+'''
+UUID=szám  /efi vfat defaults 0 2
+```
 
 Következhet az [Xorg display server telepítése](https://github.com/glakker/arch-howto/wiki/Xorg), egy jó kis window manager-rel.
