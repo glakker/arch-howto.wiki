@@ -62,9 +62,9 @@ Ha állandó jelleggel akarunk újabb partíciót mountolni a rendszerhez, akkor
 Swapfile esetén az fstab tartalmazza:
 ```
 /swapfile none swap sw 0 0
-'''
+```
 UEFI partíció:
-'''
+```
 UUID=szám  /efi vfat defaults 0 2
 ```
 
