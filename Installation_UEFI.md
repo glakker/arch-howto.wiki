@@ -1,4 +1,4 @@
-# Arch linux alaprendszer UEFI boot telepítése 
+# Arch linux alaprendszer telepítése - UEFI boot
 Alkalmazott rendszerjellemzők:
 - ext4 fájlrendszer
 - GRUB BIOS UEFI (secure boot nélkül)
