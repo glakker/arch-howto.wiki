@@ -181,7 +181,7 @@ Nyomtató:
 ```
 systemctl enable cups
 ```
-(Bluetooth, wifi)
+(Bluetooth)
 
 ## 17. Felhasználó létrehozása
 ```
