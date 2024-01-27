@@ -98,6 +98,7 @@ arch-chroot /mnt
 ```
 Ezzel elhagyjuk az arch-installert. A prompt megváltozik.
 
+
 ## 10.1. SWAP file létrehozása
 (Rugalmasabb megoldás a swap partíciónál.)
 1GB-os swapfile-t készítünk:
