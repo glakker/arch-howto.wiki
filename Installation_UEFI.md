@@ -1,7 +1,8 @@
 # Arch linux alaprendszer telepítése UEFI boot
 Alkalmazott rendszerjellemzők:
 - ext4 fájlrendszer
-- GRUB BIOS UEFI
+- GRUB BIOS UEFI (secure boot nélkül)
+- swapfile
 - linux kernel
 - magyar billentyűzet
 - nyelv: us english
@@ -32,46 +33,43 @@ Alkalmazott rendszerjellemzők:
 # pacman -Syyy
 ```
 
-## 6. Formázás - FORMATTING
-(Példánkban sda2 a swap, sda3 a rendszer)
+## 6. Formázás - UEFI FORMATTING
+Példánkban 1GB-os EFI partíciót készítünk /efi mount ponttal az sda meghajtóra. 
+Ha több disztribúciót telepítünk, akkor is ez a tisztább megoldás, mint az egész /boot mountolása, lásd [Arch Wiki](https://wiki.archlinux.org/title/Installation_guide#Partition_the_disks).
+
+Particionálás a _gdisk_ programmal javallott a GPT miatt.
 ```
 # lslbk
-# cfdisk /dev/sda
+# gdisk /dev/sda
 ```
-Ha UEFI bootot akarunk, akkor EFI partícióra is szükségünk van, lásd [Arch Wiki](https://wiki.archlinux.org/title/Installation_guide#Partition_the_disks)
+EFI partíció:
+- crate new partition with 'o', majd 'n'
+- partition number: 1
+- first sector: elfogadni
+- méret (last sector): +1G
+- típus: 't', partition:1, code __ef00__
 
-Swap partíció (Ha kell ÚJ. Ha a meglévőt használjuk, mert más disztribúció is fent van, ez a lépés kimarad. Ha mégis új swapot hozunk létre, akkor a _régi disztribúció_ fstab-ját át kell majd írni.):
-> New -> size ... -> primary -> type 82
+Root partíció (a lemez többi részére):
+- new partition with 'n'
+- partition number: 2
+- first sector: elfogadni
+- last sector: elfogadni (__nehogy__ kijavítsuk a legeslegutolsó blokkra!)
+- típus: elfogadni (8300 Linux filesystem)
 
-Linux partíció:
-> New -> size ... -> primary -> type 83
+Lemezre írni: 'w'
 
-> Write -> Quit
-
-Ellenőrzés:
-```
- # lsblk
-```
-Swap formázása (ha újat használunk):
-```
-# mkswap /dev/sda2
-```
-Swap aktiválása (mindig kell):
-```
-# swapon /dev/sda2
-```
-Linux partíció formázása ext4-re:
-```
-# mkfs.ext4 /dev/sda3
-```
-Ellenőrzés:
+Ellenőrzés majd formázás:
 ```
 # lsblk
+# mkfs.fat -F32 /dev/sda1
+# mkfs.ext4 /dev/sda2 
 ```
 
 ## 7. Mountolás - MOUNTING
 ```
-# mount /dev/sda3 /mnt
+# mount /dev/sda2 /mnt
+# mkdir /mnt/efi
+# mount /dev/sda1 /mnt/efi
 # lslbk
 ```
 Ha több partíciót is mountolni szeretnénk, akkor azt itt kell megtenni.
@@ -99,6 +97,8 @@ AMD CPU esetén:
 # arch-chroot /mnt
 ```
 Ezzel elhagyjuk az arch-installert. A prompt megváltozik.
+
+##
 
 ## 11. LOCALES beállítása
 ```
