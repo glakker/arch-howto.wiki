@@ -156,7 +156,7 @@ pacman -S efibootmgr grub os-prober networkmanager network-manager-applet base-d
 
 ## 15. GRUB 
 
-> UEFI boot esetén GRUB installálása:
+UEFI boot esetén GRUB installálása:
 ```
 grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB
 ```
