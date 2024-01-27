@@ -1,4 +1,4 @@
-Az [alaprendszer telepítése](https://github.com/glakker/arch-howto/wiki/Installation) után:
+Az [UEFI](https://github.com/glakker/arch-howto/wiki/Installation_UEFI) vagy [MBR](https://github.com/glakker/arch-howto/wiki/Installation_MBR) alaprendszer telepítése után:
 # Fontos és hasznos kezdeti beállítások
 
 ## 1. makepkg beállítások
