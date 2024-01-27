@@ -68,4 +68,15 @@ UEFI partíció:
 UUID=szám  /efi vfat defaults 0 2
 ```
 
+## 6. yay telepítése
+https://github.com/Jguer/yay
+
+Kezdeti beállítások a honlap szerint.
+
+Végül `yay --combinedupgrade --save`
+
+
+
+
+## ...
 Következhet az [Xorg display server telepítése](https://github.com/glakker/arch-howto/wiki/Xorg), egy jó kis window manager-rel.
