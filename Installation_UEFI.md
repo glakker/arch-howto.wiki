@@ -12,25 +12,25 @@ Alkalmazott rendszerjellemzők:
 
 ## 2. Billentyűzet beállítása
 ```
-# loadkeys hu
+loadkeys hu
 ```
 
 ## 3. Internetkapcsolat ell.
 ```
-# ip a
+ip a
 ```
 
 ## 4. System clock szinkronizálás
 ```
-# timedatectl set-ntp true
+timedatectl set-ntp true
 ```
 
 ## 5. Mirrors
 ```
-# pacman -Syyy
-# pacman -S reflector
-# reflector -c Hungary -a 6 --sort rate --save /etc/pacman.d/mirrorlist
-# pacman -Syyy
+pacman -Syyy
+pacman -S reflector
+reflector -c Hungary -a 6 --sort rate --save /etc/pacman.d/mirrorlist
+pacman -Syyy
 ```
 
 ## 6. Formázás - UEFI FORMATTING
@@ -39,8 +39,8 @@ Ha több disztribúciót telepítünk, akkor is ez a tisztább megoldás, mint a
 
 Particionálás a _gdisk_ programmal javallott a GPT miatt.
 ```
-# lslbk
-# gdisk /dev/sda
+lslbk
+gdisk /dev/sda
 ```
 EFI partíció:
 - crate new partition with 'o', majd 'n'
@@ -60,45 +60,53 @@ Lemezre írni: 'w'
 
 Ellenőrzés majd formázás:
 ```
-# lsblk
-# mkfs.fat -F32 /dev/sda1
-# mkfs.ext4 /dev/sda2 
+lsblk
+mkfs.fat -F32 /dev/sda1
+mkfs.ext4 /dev/sda2 
 ```
 
 ## 7. Mountolás - MOUNTING
 ```
-# mount /dev/sda2 /mnt
-# mkdir /mnt/efi
-# mount /dev/sda1 /mnt/efi
-# lslbk
+mount /dev/sda2 /mnt
+mkdir /mnt/efi
+mount /dev/sda1 /mnt/efi
+lslbk
 ```
 Ha több partíciót is mountolni szeretnénk, akkor azt itt kell megtenni.
 
 ## 8. Az alaprendszer installálása - BASE INSTALL
 Intel CPU esetén:
 ```
-# pacstrap /mnt base linux linux-firmware neovim intel-ucode
+pacstrap /mnt base linux linux-firmware neovim intel-ucode
 
 ```
 AMD CPU esetén:
 ```
-# pacstrap /mnt base linux linux-firmware neovim amd-ucode
+pacstrap /mnt base linux linux-firmware neovim amd-ucode
 
 ```
 
 ## 9. FSTAB generálás
 ```
-# genfstab -U /mnt >> /mnt/etc/fstab
-# cat /mnt/etc/fstab
+genfstab -U /mnt >> /mnt/etc/fstab
+cat /mnt/etc/fstab
 ```
 
 ## 10. CHROOT
 ```
-# arch-chroot /mnt
+arch-chroot /mnt
 ```
 Ezzel elhagyjuk az arch-installert. A prompt megváltozik.
 
-##
+## 10.1. SWAP file létrehozása
+(Rugalmasabb megoldás a swap partíciónál.)
+1GB-os swapfile-t készítünk:
+```
+dd if=/dev/zero of=/swapfile bs=1M count=1024 status=progress
+chmod 600 /swapfile
+mkswap -U clear /swapfile
+swapon /swapfile
+echo '/swapfile none swap defaults 0 0' >> /etc/fstab
 
 ## 11. LOCALES beállítása
 ```
