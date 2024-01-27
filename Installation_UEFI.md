@@ -107,29 +107,30 @@ chmod 600 /swapfile
 mkswap -U clear /swapfile
 swapon /swapfile
 echo '/swapfile none swap defaults 0 0' >> /etc/fstab
+```
 
 ## 11. LOCALES beállítása
 ```
-# ln -sf /usr/share/zoneinfo/Europe/Budapest /etc/localtime
-# hwclock --systohc
-# nvim /etc/locale.gen
+ln -sf /usr/share/zoneinfo/Europe/Budapest /etc/localtime
+hwclock --systohc
+nvim /etc/locale.gen
 ```
 > Itt kikommentelni az `en_US.UTF-8` sort (vagy amit akarunk).
 
 ```
-# locale-gen
-# echo "LANG=en_US.UTF-8" >> /etc/locale.conf
-# echo "KEYMAP=hu" >> /etc/vconsole.conf
+locale-gen
+echo "LANG=en_US.UTF-8" >> /etc/locale.conf
+echo "KEYMAP=hu" >> /etc/vconsole.conf
 ```
 
 ## 12. HOSTNAME
 ```
-# nvim /etc/hostname
+nvim /etc/hostname
 ```
 > Beírni a host nevét, ami most legyen: `arch`
 
 ```
-# nvim /etc/hosts
+nvim /etc/hosts
 > 127.0.0.1. localhost
 > ::1        localhost
 > 127.0.1.1  arch.localdomain    arch
@@ -138,12 +139,12 @@ _Használjunk tabulátorokat szóközök helyett az elválasztásra!_
 
 ## 13. root jelszó megadása
 ```
-# passwd
+passwd
 ```
 
 ## 14. Csomagok telepítése
 ```
-# pacman -S grub os-prober networkmanager network-manager-applet base-devel linux-headers reflector xdg-utils xdg-user-dirs
+pacman -S efibootmgr grub os-prober networkmanager network-manager-applet base-devel linux-headers reflector xdg-utils xdg-user-dirs
 ```
 - ha windowst is kezelünk: ntfs-3g mtools dosfstools
 - wifihez: dialog wireless_tools wpa_supplicant wavemon
@@ -154,47 +155,45 @@ _Használjunk tabulátorokat szóközök helyett az elválasztásra!_
 
 ## 15. GRUB 
 
-> UEFI boot esetén NE ezt csináld, hanem lásd [Arch Wiki](https://wiki.archlinux.org/title/GRUB#UEFI_systems)!!!
-
-BIOS MBR boot a /dev/sda-ra (Teljes lemez nevet kell megadni, NEM partíciót!):
+> UEFI boot esetén GRUB installálása:
 ```
-# grub-install --target=i386-pc /dev/sda
+grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB
 ```
 Ha más disztribúciót is hozzá akarunk adni a grub-hoz, akkor először mountolni kell azt a partíciót, majd 
 > `/etc/default/grub`-ban kikommentelni `GRUB_DISABLE_OS_PROBER=false` sort.
 
 GRUB config generálása:
 ```
-# grub-mkconfig -o /boot/grub/grub.cfg
+grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 ## 16. Enable systemd services
 Hálózat:
 ```
-# systemctl enable NetworkManager 
+systemctl enable NetworkManager 
 ```
 SSD trim:
 ```
-# systemctl enable fstrim.timer
+systemctl enable fstrim.timer
 ```
 Nyomtató:
 ```
-# systemctl enable cups
+systemctl enable cups
 ```
 (Bluetooth, wifi)
 
 ## 17. Felhasználó létrehozása
 ```
-# useradd -mG wheel <felhasználónév>
-# passwd <felhasználónév>
-# EDITOR=nvim visudo
+useradd -mG wheel <felhasználónév>
+passwd <felhasználónév>
+EDITOR=nvim visudo
 ```
 > kikommentelni a `%wheel ALL=(ALL) ALL` sort
 
 ## 18. REBOOT
 ```
-# exit
-# umount -a
-# reboot
+exit
+umount -a
+reboot
 ```
 ## [19. Fontos kezdeti beállítások](https://github.com/glakker/arch-howto/wiki/Basicsettings)
