@@ -146,9 +146,7 @@ pacman -S grub os-prober networkmanager network-manager-applet base-devel linux-
 
 ## 15. GRUB 
 
-> UEFI boot esetén NE ezt csináld, hanem lásd [Arch Wiki](https://wiki.archlinux.org/title/GRUB#UEFI_systems)!!!
-
-BIOS MBR boot a /dev/sda-ra (Teljes lemez nevet kell megadni, NEM partíciót!):
+MBR boot esetén GRUB installálása (meghajtó nevet kell megadni ,sda, nem partíciót):
 ```
 grub-install --target=i386-pc /dev/sda
 ```
