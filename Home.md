@@ -20,7 +20,7 @@ __Az UEFI boot modern rendszerekhez javasolt__
 
 _Arch base install UEFI_
 
-## [2. Fontos kezdeti beállítások](https://github.com/glakker/arch-howto/wiki/Basicsettings)
+## [2. Fontos kezdeti beállítások](https://github.com/glakker/arch-howto/wiki/Post_install_settings)
 
 makepkg, pacman stb.
 
