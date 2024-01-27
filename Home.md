@@ -4,7 +4,7 @@ Welcome to glakker's arch-howto wiki!
 
 Arch linux segédletek magyarul.
 
-## [1.a. Arch linux alaprendszer telepítése - MBR boot](https://github.com/glakker/arch-howto/wiki/Installation) 
+## [1.a. Arch linux alaprendszer telepítése - MBR boot](https://github.com/glakker/arch-howto/wiki/Installation_MBR) 
 
 Telepítési útmutató
 
@@ -12,7 +12,7 @@ __Az MBR boot régebbi géppekhez javasolt__
 
 _Arch base install MBR_
 
-## [1.b. Arch linux alaprendszer telepítése - UEFI boot](https://github.com/glakker/arch-howto/wiki/Installation) 
+## [1.b. Arch linux alaprendszer telepítése - UEFI boot](https://github.com/glakker/arch-howto/wiki/Installation_UEFI) 
 
 Telepítési útmutató
 
