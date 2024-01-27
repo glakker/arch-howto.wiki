@@ -1,4 +1,4 @@
-# Arch linux alaprendszer telepítése MBR boot
+# Arch linux alaprendszer MBR boot telepítése 
 Alkalmazott rendszerjellemzők:
 - ext4 fájlrendszer
 - GRUB BIOS MBR 
