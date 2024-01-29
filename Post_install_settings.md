@@ -68,7 +68,7 @@ UEFI partíció:
 UUID=szám  /efi vfat defaults 0 2
 ```
 
-## 6. yay telepítése
+## 7. yay telepítése
 https://github.com/Jguer/yay
 
 Kezdeti beállítások a honlap szerint.
@@ -76,8 +76,9 @@ Kezdeti beállítások a honlap szerint.
 Végül `yay --combinedupgrade --save`
 
 
-## 7. Hangkártyák sorrendjének megváltoztatása
+## 8. Hangkártyák sorrendjének megváltoztatása
 Azért, hogy az slstatus hangerő-kijelzés működjön:
+
 `# nvim /etc/modprobe.d/alsa-base.conf`
 ```
 options snd_hda_intel index=1  # HD-Audio Generic
@@ -96,9 +97,9 @@ ctl.!default {
 }
 ```
 Az slstatus kijelzéshez még kell:
+`# nvim /etc/modules-load.d/modules.conf`
 ```
-# nvim /etc/modules-load.d/modules.conf file
-> snd_pcm_oss
+snd_pcm_oss
 ```
 
 
