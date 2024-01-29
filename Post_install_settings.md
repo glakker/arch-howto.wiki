@@ -75,7 +75,30 @@ Kezdeti beállítások a honlap szerint.
 
 Végül `yay --combinedupgrade --save`
 
+## 8. Hangkártyák sorrendjének megváltoztatása
+Azért, hogy az slstatus hangerő-kijelzés működjön:
+```
+# nvim /etc/modprobe.d/alsa-base.conf
+> options snd_hda_intel index=1  # HD-Audio Generic
+> options snd_pci_generic index=0  # NVIDIA
+```
+`$ nvim ~/.asoundrc`
+```
+pcm.!default {
+    type hw
+    card 1  # HD-Audio Generic
+}
 
+ctl.!default {
+    type hw
+    card 1  # HD-Audio Generic
+}
+```
+Az slstatus kijelzéshez még kell:
+```
+# nvim /etc/modules-load.d/modules.conf file
+> snd_pcm_oss
+```
 
 
 ## ...
