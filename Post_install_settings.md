@@ -75,12 +75,13 @@ Kezdeti beállítások a honlap szerint.
 
 Végül `yay --combinedupgrade --save`
 
-## 8. Hangkártyák sorrendjének megváltoztatása
+
+## 7. Hangkártyák sorrendjének megváltoztatása
 Azért, hogy az slstatus hangerő-kijelzés működjön:
+`# nvim /etc/modprobe.d/alsa-base.conf`
 ```
-# nvim /etc/modprobe.d/alsa-base.conf
-> options snd_hda_intel index=1  # HD-Audio Generic
-> options snd_pci_generic index=0  # NVIDIA
+options snd_hda_intel index=1  # HD-Audio Generic
+options snd_pci_generic index=0  # NVIDIA
 ```
 `$ nvim ~/.asoundrc`
 ```
