@@ -97,6 +97,7 @@ ctl.!default {
 }
 ```
 Az slstatus kijelzéshez még kell:
+
 `# nvim /etc/modules-load.d/modules.conf`
 ```
 snd_pcm_oss
